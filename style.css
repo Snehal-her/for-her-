@@ -1,0 +1,86 @@
+body{
+    margin:0;
+    overflow-y: auto; /* or just remove overflow completely */
+    font-family: 'Comic Sans MS', cursive;
+    text-align:center;
+    background: linear-gradient(120deg,#ffd6ec,#d6f0ff);
+}
+.center{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:50px 0;
+}
+h1{
+    font-size:60px;
+    color:#ff4d88;
+    animation:float 3s ease-in-out infinite;
+}
+
+p{ font-size:22px; }
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:20px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{ transform:scale(1.1); }
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+    100%{transform:translateY(0)}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.notes-bg{
+    background:url('bg.jpg') center/cover no-repeat;
+}
+
+.card{
+    background:rgba(255,255,255,0.85);
+    padding:20px;
+    margin:20px;
+    border-radius:20px;
+}
+
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+.gallery img{
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover{
+    transform: scale(1.05);
+}
+
+.animal{
+    position:fixed;
+    bottom:-50px;
+    animation:rise 10s linear forwards;
+    font-size:40px;
+}
+
+@keyframes rise{
+    to{ transform:translateY(-120vh); opacity:0; }
+}

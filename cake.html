@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cake 🎂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="center">
+<h1>Make a Wish ✨</h1>
+
+<div style="position:relative; display:inline-block;">
+  <img src="C:\Users\sneha\OneDrive\Pictures\cake.png" width="300">
+
+  <!-- Flame -->
+  <div id="flame" 
+       style="position:absolute; top:55px; left:50%; transform:translateX(-50%); font-size:38px; cursor:pointer;">
+       🔥
+  </div>
+
+  <!-- Smoke -->
+  <div id="smoke"
+       style="position:absolute; top:45px; left:50%; transform:translateX(-50%); font-size:32px; opacity:0;">
+       ☁
+  </div>
+</div>
+
+<br><br>
+
+<button id="continueBtn" onclick="next()" style="display:none;">
+Continue 💖
+</button>
+
+</div>
+
+<script src="confetti.js"></script>
+
+<script>
+function next(){
+  location='notes.html'
+}
+
+const flame = document.getElementById("flame");
+const smoke = document.getElementById("smoke");
+const btn = document.getElementById("continueBtn");
+
+flame.addEventListener("click", function(){
+
+  flame.style.display = "none";
+  smoke.style.opacity = "1";
+
+  let position = 45;
+  let fade = 1;
+
+  const interval = setInterval(()=>{
+    position -= 1;
+    fade -= 0.03;
+
+    smoke.style.top = position + "px";
+    smoke.style.opacity = fade;
+
+    if(fade <= 0){
+      clearInterval(interval);
+      btn.style.display = "inline-block";
+    }
+
+  },30);
+});
+</script>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script>
+document.body.addEventListener('click',()=>{
+ document.getElementById('music').play();
+});
+</script>
+
+</body>
+
+</html>

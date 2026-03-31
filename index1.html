@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heyyy youuu 🎉</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="center">
+<h1>HEYYYYY YOUUUUU ;) 🎉</h1>
+<p>I made something for you...</p>
+<button onclick="next()">Open 💌</button>
+</div>
+
+<script src="confetti.js"></script>
+<script>function next(){location='page2.html'}</script>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script>document.body.onclick=()=>music.play()</script>
+<audio id="music" src="music.mp3" loop></audio>
+<script>
+document.body.addEventListener('click',()=>{
+ document.getElementById('music').play();
+});
+</script>
+
+</body>
+</html>

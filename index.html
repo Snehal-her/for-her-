@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Prerana 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ffd6e8,#d6f5ff,#fff3c7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.container{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(12px);
+    padding:50px;
+    border-radius:35px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.1);
+    max-width:700px;
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    font-size:2.4em;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:1.1em;
+    color:#555;
+}
+
+#countdown{
+    font-size:2.2em;
+    margin:25px 0;
+    letter-spacing:3px;
+}
+
+button{
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#ffb3d9;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+.floaters{
+    position:fixed;
+    font-size:30px;
+    width:100%;
+    top:10px;
+    animation:float 7s infinite ease-in-out;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-25px)}
+}
+</style>
+</head>
+<body>
+
+<div class="floaters">🦦 🧸 🐧 💖 ✨ ☁️ 🐧 🧸 🦦</div>
+
+<div class="container">
+    <h1>Prerana… something very special is waiting for you 💌</h1>
+    <p>Only open when the timer ends… no cheating.</p>
+
+    <div id="countdown"></div>
+
+    <button id="openBtn" disabled onclick="goNext()">Open my surprise</button>
+</div>
+
+<script>
+/* ================= BIRTHDAY COUNTDOWN (1 APRIL) ================= */
+
+const now = new Date();
+let year = now.getFullYear();
+let birthday = new Date(`April 1, ${year} 00:00:00`).getTime();
+
+// If this year's birthday passed, set for next year
+if (now.getTime() > birthday) {
+    birthday = new Date(`April 1, ${year + 1} 00:00:00`).getTime();
+}
+
+const countdown = document.getElementById("countdown");
+const btn = document.getElementById("openBtn");
+
+setInterval(()=>{
+    const current = new Date().getTime();
+    const diff = birthday - current;
+
+    if(diff <= 0){
+        countdown.innerHTML = "It’s time 💖";
+        btn.disabled = false;
+    } else {
+        const d = Math.floor(diff/(1000*60*60*24));
+        const h = Math.floor((diff/(1000*60*60))%24);
+        const m = Math.floor((diff/(1000*60))%60);
+        const s = Math.floor((diff/1000)%60);
+
+        countdown.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+    }
+},1000);
+
+/* ================= NAVIGATION ================= */
+
+function goNext(){
+    window.location.href = "index.html"; 
+}
+</script>
+
+</body>
+</html>

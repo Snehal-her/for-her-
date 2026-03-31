@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cute Surprise 🧸</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<script>
+const emojis=["🦦","🐻","🐧","💖","🎁"];
+setInterval(()=>{
+ let e=document.createElement("div");
+ e.className="animal";
+ e.style.left=Math.random()*100+"vw";
+ e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),10000);
+},600);
+</script>
+
+<script src="confetti.js"></script>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script>document.body.onclick=()=>music.play()</script>
+<audio id="music" src="music.mp3" loop></audio>
+<script>
+document.body.addEventListener('click',()=>{
+ document.getElementById('music').play();
+});
+</script>
+
+</body>
+</html>

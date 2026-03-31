@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notes 💌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="notes-bg">
+<canvas id="confetti"></canvas>
+
+<div class="center">
+<h1>Something for you💖</h1>
+
+
+<div class="card">Prerana, Every pastel color here, every tiny otter, every floating heart exists for one reason — you.
+You don’t just have a birthday… you have a whole day where the world is lucky you were born.
+And I’m the luckiest because I get to call you mine. My best friend. My safe place. My favourite human. You are the type of person who feels everything deeply, loves fiercely, and cares a little too much — and I adore that about you.
+Your possessiveness, your jealousy, your dramatic reactions, your playful tantrums — they are not flaws.
+They are the proof of how strongly you love. I don’t know how you do it, but you’ve quietly become part of my everyday life.
+The person I want to tell everything to.
+The person I look for first.
+The person I feel incomplete without talking to.
+You’re not just important to me, Prerana.
+You’re essential.
+And I would choose that love, every single time. If I could gift you one thing, it would be the ability to see yourself the way I see you.
+Soft. Precious. Rare. Irritatingly adorable.
+The kind of soul people search for their whole life.</div>
+
+<div class="card">I’m lucky to have you.</div>
+
+<button onclick="next()">Memories 📸</button>
+</div>
+
+<script src="confetti.js"></script>
+<script>function next(){location='gallery.html'}</script>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script>document.body.onclick=()=>music.play()</script>
+<audio id="music" src="music.mp3" loop></audio>
+<script>
+document.body.addEventListener('click',()=>{
+ document.getElementById('music').play();
+});
+</script>
+
+</body>
+</html>
